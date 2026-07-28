@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн интерьера квартир, домов и офисов — студия D-STUDIO</title>
+<meta name="description" content="Разработаем дизайн-проект квартиры, дома или офиса под ключ: обмерный план, планировочное решение, 3D-визуализация, рабочие чертежи и авторский надзор. Договор, фиксированная смета, сроки от 14 дней.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* Демо-режим: на GitHub Pages нет PHP, значит send.php не работает и форма
+     не должна делать вид, что заявка ушла. Флаг ставится до первой отрисовки,
+     чтобы тексты не мигали. ?demo=1 — чтобы проверять режим локально. */
+  document.documentElement.dataset.demo =
+    (/(^|\.)github\.io$/i.test(location.hostname) ||
+     /[?&]demo=1\b/.test(location.search)) ? 'true' : '';
+</script>
+</head>
+<body>
+
+<!-- живые области: существуют с загрузки страницы и всегда пустые -->
+<div id="sr-status" class="vh" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="sr-alert" class="vh" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<div id="app">
+
+  <header id="site-header">
+    <div class="header__inner">
+      <a class="logo" href="#hero">
+        <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false" width="40" height="40">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 28V12h7a8 8 0 0 1 0 16h-7Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        </svg>
+        <span class="logo__text">
+          <strong>D-STUDIO</strong>
+          <span class="logo__sub">Дизайн интерьеров</span>
+        </span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Разделы сайта">
+        <ul class="site-nav__list" role="list">
+          <li><a href="#advantages">О студии</a></li>
+          <li><a href="#pricing">Цены</a></li>
+          <li><a href="#stages">Этапы работы</a></li>
+          <li><a href="#portfolio">Портфолио</a></li>
+          <li><a href="#faq">Вопросы и ответы</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <a class="header__phone" href="tel:+74950000000">
+        <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24">
+          <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.58 3.6a1 1 0 0 1-.25 1l-2.23 2.2Z" fill="currentColor"/>
+        </svg>
+        <span class="vh">Позвонить по телефону </span>+7 495 000-00-00
+      </a>
+
+      <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger__icon" aria-hidden="true"></span>
+        <span class="vh">Меню</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ---------------------------------------------------------- HERO -->
+    <section id="hero" class="hero" tabindex="-1">
+      <div class="hero__inner">
+        <p class="eyebrow">Дизайн-бюро полного цикла · с 2014 года</p>
+        <h1 class="hero__title">Разработаем<br>дизайн-проект</h1>
+        <p class="hero__lead">
+          Дизайн интерьера, архитектура, мебель и ремонт — от одной компании.
+          Фиксированная смета в договоре, первый эскиз через 5 дней.
+        </p>
+        <p class="hero__actions">
+          <a class="btn btn--solid" href="#portfolio">Смотреть работы</a>
+          <button class="btn btn--ghost js-order" type="button" aria-haspopup="dialog"
+                  data-tariff="Расчёт стоимости">Рассчитать стоимость</button>
+        </p>
+        <ul class="hero__facts" role="list">
+          <li><strong>320+</strong><span>проектов сдано</span></li>
+          <li><strong>14 дней</strong><span>до планировочного решения</span></li>
+          <li><strong>7 лет</strong><span>гарантия на авторский надзор</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------- ADVANTAGES -->
+    <section id="advantages" class="section" tabindex="-1">
+      <div class="wrap">
+        <p class="eyebrow">Почему к нам возвращаются</p>
+        <h2 class="section__title">Почему выбирают нашу студию</h2>
+        <ul class="cards" role="list">
+          <li class="card">
+            <svg class="card__icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32" width="32" height="32">
+              <path d="M4 27V8l12-5 12 5v19" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 27h24M12 27v-9h8v9" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3>Планировочное решение</h3>
+            <p>Собираем 3–5 вариантов планировки под ваш сценарий жизни: где спит семья,
+               где работает, где хранит вещи. Согласовываем до чертежей, а не после ремонта.</p>
+          </li>
+          <li class="card">
+            <svg class="card__icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32" width="32" height="32">
+              <path d="M7 3h13l6 6v20H7z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M19 3v7h7M12 18l3 3 6-6" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3>Договор и гарантии</h3>
+            <p>Стоимость и сроки зафиксированы в договоре: смета не растёт по ходу проекта.
+               Оплата по этапам — платите за то, что уже принято.</p>
+          </li>
+          <li class="card">
+            <svg class="card__icon" aria-hidden="true" focusable="false" viewBox="0 0 32 32" width="32" height="32">
+              <path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9-14-9-14-9Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <circle cx="16" cy="16" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <h3>Авторский надзор</h3>
+            <p>Приезжаем на объект, проверяем узлы и материалы, ведём закупки и подрядчиков.
+               Итог совпадает с визуализацией, а не «примерно похож».</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- PRICING -->
+    <section id="pricing" class="section section--alt" tabindex="-1">
+      <div class="wrap">
+        <p class="eyebrow">Цена за 1 м² · действует до конца месяца</p>
+        <h2 class="section__title">Воплотим идеи в интерьере</h2>
+        <ul class="tariffs" role="list">
+
+          <li class="tariff">
+            <h3>Дома</h3>
+            <ul class="tariff__list" role="list">
+              <li>Обмерный план</li>
+              <li>Планировочное решение</li>
+              <li>Строительные чертежи</li>
+              <li>3D-визуализация</li>
+              <li>Авторский надзор</li>
+            </ul>
+            <p class="price">
+              <span class="price-old"><span class="vh">Старая цена: </span><s>15&nbsp;000&nbsp;₽</s></span>
+              <span class="price-new"><span class="vh">Цена со скидкой: </span><strong>9&nbsp;500&nbsp;₽</strong></span>
+              <span class="badge">−37%</span>
+            </p>
+            <button class="btn btn--solid js-order" type="button" aria-haspopup="dialog" data-tariff="Дома">
+              Заказать<span class="vh"> проект для дома</span>
+            </button>
+          </li>
+
+          <li class="tariff tariff--featured">
+            <h3>Квартиры</h3>
+            <p class="tariff__badge">Чаще всего заказывают</p>
+            <ul class="tariff__list" role="list">
+              <li>Обмерный план</li>
+              <li>Планировочное решение</li>
+              <li>Строительные чертежи</li>
+              <li>3D-визуализация</li>
+              <li>Авторский надзор</li>
+            </ul>
+            <p class="price">
+              <span class="price-old"><span class="vh">Старая цена: </span><s>12&nbsp;000&nbsp;₽</s></span>
+              <span class="price-new"><span class="vh">Цена со скидкой: </span><strong>7&nbsp;500&nbsp;₽</strong></span>
+              <span class="badge">−37%</span>
+            </p>
+            <button class="btn btn--solid js-order" type="button" aria-haspopup="dialog" data-tariff="Квартиры">
+              Заказать<span class="vh"> проект для квартиры</span>
+            </button>
+          </li>
+
+          <li class="tariff">
+            <h3>Офисы</h3>
+            <ul class="tariff__list" role="list">
+              <li>Обмерный план</li>
+              <li>Планировочное решение</li>
+              <li>Строительные чертежи</li>
+              <li>3D-визуализация</li>
+              <li>Авторский надзор</li>
+            </ul>
+            <p class="price">
+              <span class="price-old"><span class="vh">Старая цена: </span><s>13&nbsp;000&nbsp;₽</s></span>
+              <span class="price-new"><span class="vh">Цена со скидкой: </span><strong>8&nbsp;500&nbsp;₽</strong></span>
+              <span class="badge">−34%</span>
+            </p>
+            <button class="btn btn--solid js-order" type="button" aria-haspopup="dialog" data-tariff="Офисы">
+              Заказать<span class="vh"> проект для офиса</span>
+            </button>
+          </li>
+
+        </ul>
+        <p class="note">Точная стоимость зависит от площади и состава работ. Расчёт бесплатный и ни к чему не обязывает.</p>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- QUOTE -->
+    <section id="manifest" class="section section--quote" tabindex="-1">
+      <div class="wrap wrap--narrow">
+        <h2 class="vh">О студии</h2>
+        <figure class="quote">
+          <blockquote>
+            <p>Хороший интерьер начинается не с настроения, а со сценария: как вы просыпаетесь,
+               где ставите сумку, куда падает свет в семь вечера. Дизайн — это про порядок,
+               который держится годами, а не про красивую картинку на один сезон.</p>
+          </blockquote>
+          <figcaption>Команда D-STUDIO — архитекторы, дизайнеры и прорабы в одном бюро</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- STAGES -->
+    <section id="stages" class="section" tabindex="-1">
+      <div class="wrap">
+        <p class="eyebrow">Прозрачный процесс</p>
+        <h2 class="section__title">Как мы работаем</h2>
+        <ol class="stages" role="list">
+          <li class="stage">
+            <span class="stage__num" aria-hidden="true">01</span>
+            <h3>Обращение</h3>
+            <p>Оставляете заявку или звоните. Уточняем площадь, сроки и бюджет, отвечаем по цене в тот же день.</p>
+          </li>
+          <li class="stage">
+            <span class="stage__num" aria-hidden="true">02</span>
+            <h3>Бесплатный замер</h3>
+            <p>Дизайнер приезжает на объект, снимает размеры и обсуждает сценарии использования комнат.</p>
+          </li>
+          <li class="stage">
+            <span class="stage__num" aria-hidden="true">03</span>
+            <h3>Смета и договор</h3>
+            <p>Фиксируем состав работ, стоимость и сроки. Дальше — планировки, визуализации и чертежи по этапам.</p>
+          </li>
+          <li class="stage">
+            <span class="stage__num" aria-hidden="true">04</span>
+            <h3>Выполнение работ</h3>
+            <p>Ведём закупки, контролируем подрядчиков и принимаем объект вместе с вами.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------- PORTFOLIO -->
+    <section id="portfolio" class="section section--alt" tabindex="-1">
+      <div class="wrap">
+        <p class="eyebrow">Реализованные проекты</p>
+        <h2 class="section__title">Наши работы</h2>
+        <ul class="gallery" role="list" id="gallery">
+
+          <li>
+            <figure>
+              <button class="gallery__trigger" type="button" data-index="0" aria-haspopup="dialog">
+                <img src="img/work-1.svg" width="1200" height="900" loading="lazy"
+                     alt="Гостиная в стиле минимализм: графитовый диван с красной подушкой, круглый ковёр, торшер у панорамного окна">
+                <span class="vh"> — открыть в полном размере</span>
+              </button>
+              <figcaption><strong>Квартира 84 м²</strong> — гостиная, ЖК «Символ»</figcaption>
+            </figure>
+          </li>
+
+          <li>
+            <figure>
+              <button class="gallery__trigger" type="button" data-index="1" aria-haspopup="dialog">
+                <img src="img/work-2.svg" width="1200" height="900" loading="lazy"
+                     alt="Кухня-столовая с островом, матовыми фасадами цвета графит и тремя подвесными светильниками над столешницей">
+                <span class="vh"> — открыть в полном размере</span>
+              </button>
+              <figcaption><strong>Дом 190 м²</strong> — кухня-столовая, посёлок Лесной</figcaption>
+            </figure>
+          </li>
+
+          <li>
+            <figure>
+              <button class="gallery__trigger" type="button" data-index="2" aria-haspopup="dialog">
+                <img src="img/work-3.svg" width="1200" height="900" loading="lazy"
+                     alt="Спальня с мягким изголовьем во всю стену, красным пледом на кровати и симметричными тумбами">
+                <span class="vh"> — открыть в полном размере</span>
+              </button>
+              <figcaption><strong>Квартира 62 м²</strong> — спальня, ЖК «Пресня Сити»</figcaption>
+            </figure>
+          </li>
+
+          <li>
+            <figure>
+              <button class="gallery__trigger" type="button" data-index="3" aria-haspopup="dialog">
+                <img src="img/work-4.svg" width="1200" height="900" loading="lazy"
+                     alt="Домашний кабинет: открытые стеллажи во всю стену, рабочий стол у окна и красное офисное кресло">
+                <span class="vh"> — открыть в полном размере</span>
+              </button>
+              <figcaption><strong>Офис 120 м²</strong> — кабинет руководителя</figcaption>
+            </figure>
+          </li>
+
+          <li>
+            <figure>
+              <button class="gallery__trigger" type="button" data-index="4" aria-haspopup="dialog">
+                <img src="img/work-5.svg" width="1200" height="900" loading="lazy"
+                     alt="Квартира-студия: диван и журнальный стол в одной зоне с кухонным островом под красным подвесным светильником">
+                <span class="vh"> — открыть в полном размере</span>
+              </button>
+              <figcaption><strong>Студия 38 м²</strong> — единое пространство</figcaption>
+            </figure>
+          </li>
+
+          <li>
+            <figure>
+              <button class="gallery__trigger" type="button" data-index="5" aria-haspopup="dialog">
+                <img src="img/work-6.svg" width="1200" height="900" loading="lazy"
+                     alt="Детская комната с низкой кроватью, открытыми полками для книг и красным торшером у окна">
+                <span class="vh"> — открыть в полном размере</span>
+              </button>
+              <figcaption><strong>Квартира 96 м²</strong> — детская комната</figcaption>
+            </figure>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- REVIEWS -->
+    <section id="reviews" class="section" tabindex="-1">
+      <div class="wrap">
+        <p class="eyebrow">Обратная связь</p>
+        <h2 class="section__title">Отзывы клиентов</h2>
+        <ul class="reviews" role="list">
+          <li>
+            <figure class="review">
+              <blockquote>
+                <p>Эскиз показали через неделю, и он совсем не разочаровал: планировку переиграли так,
+                   что появилась полноценная гардеробная. По смете уложились ровно в договор.</p>
+              </blockquote>
+              <figcaption>
+                <span class="review__avatar" aria-hidden="true">АВ</span>
+                Александр Ветряков, квартира 84 м²
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="review">
+              <blockquote>
+                <p>Больше всего ценю авторский надзор: дизайнер приезжал на объект и спорил с бригадой
+                   за меня. Результат отличается от визуализации только освещением вечером.</p>
+              </blockquote>
+              <figcaption>
+                <span class="review__avatar" aria-hidden="true">ИД</span>
+                Илона Давыдова, дом 190 м²
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- FAQ -->
+    <section id="faq" class="section section--alt" tabindex="-1">
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow">Коротко о главном</p>
+        <h2 class="section__title">Частые вопросы</h2>
+
+        <div class="faq">
+          <h3 class="faq__q">
+            <button type="button" class="faq__btn" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1">
+              <span>Сколько стоит дизайн-проект квартиры?</span>
+              <svg class="faq__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+                <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </h3>
+          <div class="faq__a" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+            <p>От 7 500 ₽ за м² при полном составе работ: обмерный план, планировка, визуализация,
+               рабочие чертежи и авторский надзор. Итоговую цифру называем после замера — она фиксируется в договоре.</p>
+          </div>
+
+          <h3 class="faq__q">
+            <button type="button" class="faq__btn" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+              <span>Сколько времени занимает проект?</span>
+              <svg class="faq__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+                <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </h3>
+          <div class="faq__a" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+            <p>Планировочное решение — 14 дней с момента замера. Полный проект с чертежами
+               и визуализациями — от 30 до 60 дней в зависимости от площади.</p>
+          </div>
+
+          <h3 class="faq__q">
+            <button type="button" class="faq__btn" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+              <span>Можно заказать только планировку или только визуализацию?</span>
+              <svg class="faq__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+                <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </h3>
+          <div class="faq__a" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+            <p>Да. Состав работ собирается как конструктор: можно взять только планировочное решение,
+               добавить визуализацию позже или ограничиться рабочими чертежами для своей бригады.</p>
+          </div>
+
+          <h3 class="faq__q">
+            <button type="button" class="faq__btn" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+              <span>Вы работаете за пределами города?</span>
+              <svg class="faq__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+                <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </h3>
+          <div class="faq__a" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" hidden>
+            <p>Да, ведём проекты удалённо по всей России: замер выполняет наш специалист или ваш подрядчик
+               по инструкции, встречи проходят по видеосвязи, авторский надзор — по фотоотчётам и выездам на ключевых этапах.</p>
+          </div>
+
+          <h3 class="faq__q">
+            <button type="button" class="faq__btn" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+              <span>Что входит в авторский надзор?</span>
+              <svg class="faq__chevron" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16">
+                <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+          </h3>
+          <div class="faq__a" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" hidden>
+            <p>Выезды на объект на ключевых этапах, проверка узлов и материалов, подбор и закупка мебели,
+               связь с подрядчиками и корректировка чертежей, если на площадке всплывают неожиданности.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- CONTACT -->
+    <section id="contact" class="section section--contact" tabindex="-1">
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow">Бесплатно и без обязательств</p>
+        <h2 class="section__title" id="contact-title">Оставить заявку</h2>
+        <p class="section__lead" data-when="live">Перезвоним в течение рабочего дня, посчитаем стоимость
+           по вашей площади и пришлём примеры похожих проектов.</p>
+        <p class="section__lead" data-when="demo">Так выглядит форма заявки на рабочем сайте.
+           Здесь, в демо-версии, она только проверяет поля.</p>
+
+        <form id="contact-form" class="form" method="post" action="send.php" novalidate aria-labelledby="contact-title">
+          <div class="form__demo" data-when="demo">
+            <p id="contact-demo-note"><strong>Демо-версия:</strong> форма проверит поля, но заявка не будет отправлена.</p>
+            <p id="contact-demo-alt">Чтобы оставить заявку, позвоните:
+              <a href="tel:+74950000000"><span class="vh">Позвонить по телефону </span>+7 495 000-00-00</a>.</p>
+          </div>
+
+          <div class="error-summary" id="contact-errors" tabindex="-1" hidden>
+            <h3 class="error-summary__title">Проверьте поля формы</h3>
+            <ul class="error-summary__list" role="list"></ul>
+          </div>
+
+          <p class="form__req">Поля со звёздочкой обязательны.</p>
+
+          <div class="field">
+            <label for="contact-name">Имя <span aria-hidden="true">*</span></label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required aria-required="true"
+                   aria-describedby="contact-name-err">
+            <p class="field__error" id="contact-name-err"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-phone">Телефон <span aria-hidden="true">*</span></label>
+            <input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required
+                   aria-required="true" aria-describedby="contact-phone-hint contact-phone-err">
+            <p class="field__hint" id="contact-phone-hint">Например, +7 999 123-45-67</p>
+            <p class="field__error" id="contact-phone-err"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-comment">Что нужно сделать</label>
+            <textarea id="contact-comment" name="comment" rows="3"
+                      aria-describedby="contact-comment-hint"></textarea>
+            <p class="field__hint" id="contact-comment-hint">Площадь, город, сроки — если уже знаете.</p>
+          </div>
+
+          <div class="consent">
+            <input class="consent__box" type="checkbox" id="consent" name="consent" required
+                   aria-required="true" aria-describedby="consent-note consent-err">
+            <label class="consent__label" for="consent">Я согласен на обработку персональных данных</label>
+            <p class="consent__note" id="consent-note">
+              <span data-when="live">Отправляя форму, вы принимаете
+                <a href="privacy.html" target="_blank" rel="noopener noreferrer">политику
+                  конфиденциальности<span class="vh"> (открывается в новой вкладке)</span></a>.</span>
+              <span data-when="demo">На рабочем сайте отправка формы означает согласие с
+                <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой
+                  конфиденциальности<span class="vh"> (открывается в новой вкладке)</span></a>.</span>
+            </p>
+            <p class="field__error" id="consent-err"></p>
+          </div>
+
+          <button class="btn btn--solid form__submit" type="submit" id="contact-submit">Отправить заявку</button>
+          <p class="form__status" id="contact-status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <h2 class="vh">Контакты и информация</h2>
+      <div class="footer__grid">
+        <div>
+          <p class="footer__logo"><strong>D-STUDIO</strong><br><span>Дизайн интерьеров</span></p>
+          <p class="footer__note">Архитектура, интерьер, мебель и ремонт от одной команды.</p>
+        </div>
+        <address class="footer__contacts">
+          <a href="tel:+74950000000"><span class="vh">Позвонить по телефону </span>+7 495 000-00-00</a>
+          <a href="mailto:hello@d-studio.ru"><span class="vh">Написать письмо на почту </span>hello@d-studio.ru</a>
+          <span>г. Москва, ул. Садовая, 6</span>
+        </address>
+        <nav class="footer__nav" aria-label="Правовая информация">
+          <ul role="list">
+            <li><a href="privacy.html">Политика конфиденциальности</a></li>
+            <li><a href="#contact">Оставить заявку</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer__copy">© 2026 D-STUDIO. Не является публичной офертой.</p>
+    </div>
+  </footer>
+
+</div><!-- /#app -->
+
+<!-- ------------------------------------------------------ ORDER DIALOG -->
+<dialog id="order-dialog" aria-labelledby="order-title">
+  <button type="button" class="dialog-close js-dialog-close" aria-label="Закрыть форму заказа">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <h2 id="order-title" tabindex="-1">Заявка: <span id="order-title-tariff">дизайн-проект</span></h2>
+  <p class="dialog__lead" data-when="live">Оставьте телефон — перезвоним, уточним площадь и посчитаем стоимость.</p>
+  <p class="dialog__lead" data-when="demo">Так выглядит форма заказа. В демо-версии заявка не отправляется.</p>
+
+  <form id="order-form" class="form" method="post" action="send.php" novalidate>
+    <input type="hidden" name="tariff" id="order-tariff" value="">
+
+    <div class="form__demo" data-when="demo">
+      <p id="order-demo-note"><strong>Демо-версия:</strong> форма проверит поля, но заявка не будет отправлена.</p>
+      <p id="order-demo-alt">Чтобы оставить заявку, позвоните:
+        <a href="tel:+74950000000"><span class="vh">Позвонить по телефону </span>+7 495 000-00-00</a>.</p>
+    </div>
+
+    <div class="error-summary" id="order-errors" tabindex="-1" hidden>
+      <h3 class="error-summary__title">Проверьте поля формы</h3>
+      <ul class="error-summary__list" role="list"></ul>
+    </div>
+
+    <p class="form__req">Поля со звёздочкой обязательны.</p>
+
+    <div class="field">
+      <label for="order-name">Имя <span aria-hidden="true">*</span></label>
+      <input id="order-name" name="name" type="text" autocomplete="name" required aria-required="true"
+             aria-describedby="order-name-err">
+      <p class="field__error" id="order-name-err"></p>
+    </div>
+
+    <div class="field">
+      <label for="order-phone">Телефон <span aria-hidden="true">*</span></label>
+      <input id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required
+             aria-required="true" aria-describedby="order-phone-hint order-phone-err">
+      <p class="field__hint" id="order-phone-hint">Например, +7 999 123-45-67</p>
+      <p class="field__error" id="order-phone-err"></p>
+    </div>
+
+    <div class="consent">
+      <input class="consent__box" type="checkbox" id="order-consent" name="consent" required
+             aria-required="true" aria-describedby="order-consent-note order-consent-err">
+      <label class="consent__label" for="order-consent">Я согласен на обработку персональных данных</label>
+      <p class="consent__note" id="order-consent-note">
+        <span data-when="live">Отправляя форму, вы принимаете
+          <a href="privacy.html" target="_blank" rel="noopener noreferrer">политику
+            конфиденциальности<span class="vh"> (открывается в новой вкладке)</span></a>.</span>
+        <span data-when="demo">На рабочем сайте отправка формы означает согласие с
+          <a href="privacy.html" target="_blank" rel="noopener noreferrer">политикой
+            конфиденциальности<span class="vh"> (открывается в новой вкладке)</span></a>.</span>
+      </p>
+      <p class="field__error" id="order-consent-err"></p>
+    </div>
+
+    <button class="btn btn--solid form__submit" type="submit" id="order-submit">Отправить заявку</button>
+
+    <div class="form__result" id="order-result" hidden>
+      <h3 id="order-result-title" tabindex="-1">Ничего не отправлено</h3>
+      <p>Это демо-версия сайта. Заявку примем по телефону
+        <a href="tel:+74950000000"><span class="vh">Позвонить по телефону </span>+7 495 000-00-00</a>.</p>
+    </div>
+  </form>
+
+  <div id="order-success" tabindex="-1" class="dialog__success" hidden>
+    <p><strong>Заявка отправлена.</strong></p>
+    <p>Перезвоним в течение рабочего дня. Если вопрос срочный — звоните: <a href="tel:+74950000000">+7 495 000-00-00</a>.</p>
+    <button type="button" class="btn btn--ghost js-dialog-close">Закрыть</button>
+  </div>
+
+  <p id="order-live" class="vh" role="status" aria-live="polite" aria-atomic="true"></p>
+</dialog>
+
+<!-- --------------------------------------------------------- LIGHTBOX -->
+<dialog id="lightbox" aria-labelledby="lb-title">
+  <button type="button" class="dialog-close js-dialog-close" aria-label="Закрыть просмотр работы">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <h2 id="lb-title" class="vh">Просмотр работ портфолио</h2>
+  <figure id="lb-figure" tabindex="-1">
+    <img id="lb-image" src="" alt="" width="1200" height="900">
+    <figcaption><strong id="lb-caption"></strong> <span id="lb-counter"></span></figcaption>
+  </figure>
+  <p class="lb-nav">
+    <button type="button" class="btn btn--ghost" id="lb-prev">Предыдущая работа</button>
+    <button type="button" class="btn btn--ghost" id="lb-next">Следующая работа</button>
+  </p>
+  <p id="lb-live" class="vh" aria-live="polite" aria-atomic="true"></p>
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>
