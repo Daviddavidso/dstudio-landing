@@ -131,6 +131,29 @@ dialog :focus-visible {
 .skip-link:focus { transform: translateY(0); }
 .skip-link:focus-visible { outline: 3px solid #111; outline-offset: -6px; box-shadow: none; }
 
+/* Внутренний обход длинного блока. В отличие от .skip-link висит в потоке и
+   раздвигает страницу только под фокусом. Реагирует на :focus, а не на
+   :focus-visible: ссылка обязана проявиться при любом способе фокусировки,
+   иначе она невидимо съедает один Tab. */
+.skip-inline {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-inline:focus {
+  position: static;
+  width: auto; height: auto;
+  margin: 0 0 24px; padding: 12px 20px;
+  clip-path: none;
+  display: inline-block;
+  background: #ffffff; color: #111111;
+  font-weight: 600; text-decoration: underline;
+  border-radius: 10px;
+}
+
 /* ---------------------------------------------------------- кнопки --- */
 
 .btn {
@@ -364,6 +387,118 @@ dialog :focus-visible {
 .badge {
   color: var(--accent-on-solid); background: var(--accent-solid);
   font-size: .78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+}
+
+/* ------------------------------------- предложения банков и МФО --- */
+/* Рекламный блок партнёров. Сетка, карточка и кнопка намеренно повторяют
+   .tariffs / .tariff / .btn: блок обязан читаться как часть сайта, а не как
+   вставленный чужой виджет. */
+
+.offers-group { margin-top: 44px; }
+.offers-group:first-of-type { margin-top: 8px; }
+.offers-group__title { font-size: 1.25rem; margin-bottom: 6px; }
+.offers-group__note { color: var(--text-muted); font-size: .93rem; margin-bottom: 22px; }
+
+/* min(272px, 100%) вместо голого 272px: при scrollbar-gutter: stable на
+   экране 320px колонке достаётся меньше 272px, и жёсткий minmax выдавил бы
+   горизонтальную прокрутку (1.4.10). */
+.offers {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(272px, 100%), 1fr));
+}
+
+.offer {
+  display: flex; flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-decorative);
+  border-radius: var(--radius);
+  padding: 24px 22px;
+}
+
+.offer__top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+
+/* Подложка под фавиконку белая: логотипы партнёров нарисованы под светлый
+   фон, на #1c1c1c тёмные части марки пропадают. Плашка декоративная —
+   название банка стоит рядом текстом. */
+.offer__logo {
+  flex: none;
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  background: #ffffff;
+  /* внутренняя рамка: логотипы со светлой заливкой и прозрачным фоном
+     иначе растворяются в самой плашке */
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .10);
+  display: grid; place-items: center;
+  padding: 7px;
+  overflow: hidden;
+}
+.offer__logo img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Логотипа нет — инициалы на фирменном цвете партнёра. Цвет и краску задаёт
+   разметка: --tone проверен на контраст к букве, значение подписано в HTML. */
+.offer__logo--mono {
+  background: var(--tone, var(--bg-surface-2));
+  color: var(--tone-ink, #ffffff);
+  padding: 0;
+  font-weight: 800; font-size: 1.15rem; letter-spacing: .02em;
+}
+
+.offer__partner { font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+.offer__kind { color: var(--text-muted); font-size: .85rem; }
+
+.offer__specs {
+  margin: 0 0 18px;
+  color: var(--text-secondary); font-size: .94rem;
+}
+/* wrap, а не сжатие: на узком экране «0 ₽ при условии банка» упирается
+   в подпись слева, и строка читается как одно слово */
+.offer__specs > div {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-decorative);
+}
+.offer__specs > div:last-child { border-bottom: 0; }
+.offer__specs dt { color: var(--text-muted); }
+.offer__specs dd { margin: 0; text-align: right; color: var(--text-primary); font-weight: 600; }
+
+/* Маркировка рекламы обязательна по закону, поэтому она видимая и не
+   уезжает в .vh. Приглушена, но держит 5.98:1 к фону карточки. Размер не
+   опускаем ниже 14px: обязательную по закону строку нельзя делать нечитаемой
+   мелочью, даже если дизайнерски хочется. */
+.offer__ad {
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--text-muted);
+  font-size: .875rem; line-height: 1.5;
+  word-break: break-word;
+}
+
+.offer__link { width: 100%; justify-content: center; margin-top: 14px; }
+.offer__link .btn__arrow { flex: none; }
+
+.finance__disclaimer {
+  margin-top: 32px;
+  padding: 20px 22px;
+  border: 1px solid var(--border-decorative);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: .92rem;
+}
+.finance__disclaimer strong { color: var(--text-secondary); }
+
+@media (prefers-contrast: more) {
+  .offer, .offer__specs > div { border-color: var(--border-ui); }
+  .offer__ad, .offer__specs dt, .offer__kind { color: var(--text-secondary); }
+}
+
+@media (forced-colors: active) {
+  .offer, .finance__disclaimer { border: 1px solid CanvasText; }
+  .offer__link { border: 2px solid ButtonText; }
+  /* белая подложка под логотипом — единственное место, где принудительная
+     палитра всё портит: там нет ни текста, ни состояний, только чужая марка */
+  .offer__logo { forced-color-adjust: none; }
 }
 
 /* --------------------------------------------------------- цитата --- */
