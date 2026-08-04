@@ -230,14 +230,10 @@ dialog :focus-visible {
   text-underline-offset: 6px;
 }
 
-.header__phone {
-  display: inline-flex; align-items: center; gap: 8px;
-  min-height: 44px; padding: 8px 4px;
-  color: var(--text-primary); text-decoration: none;
-  font-weight: 600; white-space: nowrap;
-}
-.header__phone svg { color: var(--accent); }
-.header__phone:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
+/* Кнопка в шапке вместо телефона: витрине звонить некуда, весь смысл —
+   увести человека в каталог. На мобильном её прячем, там есть меню. */
+.btn--sm { min-height: 44px; padding: 9px 18px; font-size: .95rem; }
+.header__cta { margin-left: 20px; white-space: nowrap; }
 
 .burger {
   display: none;
@@ -802,7 +798,8 @@ dialog h2 { font-size: 1.5rem; padding-right: 48px; margin-bottom: 10px; }
 
 @media (max-width: 1023px) {
   .burger { display: block; }
-  .header__phone { display: none; }
+  /* На узком экране кнопку прячем: там её роль берёт на себя меню */
+  .header__cta { display: none; }
 
   .site-nav {
     position: fixed; inset: var(--header-h) 0 0 auto;
@@ -818,7 +815,7 @@ dialog h2 { font-size: 1.5rem; padding-right: 48px; margin-bottom: 10px; }
   .site-nav__list { flex-direction: column; gap: 4px; }
   .site-nav a { display: block; padding: 14px 12px; font-size: 1.05rem; }
   .site-nav::after {
-    content: "+7 495 000-00-00";
+    content: "Финансовые услуги — 18+";
     display: block; margin-top: 20px; padding: 14px 12px;
     color: var(--text-muted); font-size: .95rem;
   }
@@ -852,6 +849,28 @@ dialog h2 { font-size: 1.5rem; padding-right: 48px; margin-bottom: 10px; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
+  .hero__art { display: none; }
+}
+
+/* Аварийный выключатель прорисовки. Скрипт и так не трогает контуры при
+   reduce, но «ненарисованное» состояние живёт в инлайновых стилях, и общий
+   reduce-блок ниже его не отменяет: он гасит длительность, а не начальное
+   значение. Авторский !important — единственное, что в каскаде стоит выше
+   работающей анимации, поэтому переключение настройки на середине отрисовки
+   не оставит эскиз недорисованным. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__art [stroke] {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* В режиме принудительных цветов инлайновый SVG, в отличие от фоновой
+   картинки, перекрашивается: полсотни волосяных линий стали бы сплошным
+   CanvasText прямо за заголовком. Декорацию в этом режиме правильно убрать —
+   фон .hero держится на background-color. */
+@media (forced-colors: active) {
   .hero__art { display: none; }
 }
 
