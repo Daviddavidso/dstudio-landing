@@ -269,11 +269,25 @@ dialog :focus-visible {
   background-color: var(--bg-base);          /* обязательный фолбэк под текст */
   overflow: hidden;
 }
-/* сама иллюстрация — отдельным слоем, чтобы можно было её осветлить */
-.hero::before {
-  content: ""; position: absolute; inset: 0;
-  background: url("../img/hero.svg") center / cover no-repeat;
+/* Сама иллюстрация. Лежит в разметке инлайн-эскизом, а не фоном: только так
+   можно прорисовать контуры при загрузке. preserveAspectRatio="…slice"
+   в разметке повторяет прежнее background-size: cover. */
+.hero__art {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
   filter: brightness(1.5) saturate(1.05);
+  pointer-events: none;
+}
+
+/* Прорисовка контуров. Длину штриха и задержку каждому контуру выставляет
+   скрипт по getTotalLength() — из CSS настоящую длину не узнать, а на глаз
+   короткие линии дорисовывались бы раньше длинных.
+   Начальное состояние — УЖЕ НАРИСОВАННОЕ: если скрипт не отработает или
+   человек просил меньше движения, эскиз просто стоит на месте, а не пропадает
+   навсегда. Прячет и запускает контуры сам скрипт. */
+@keyframes hero-draw {
+  from { stroke-dashoffset: var(--len); }
+  to   { stroke-dashoffset: 0; }
 }
 /* затемняющая вуаль: слева, где текст, почти непрозрачная */
 .hero::after {
@@ -838,7 +852,7 @@ dialog h2 { font-size: 1.5rem; padding-right: 48px; margin-bottom: 10px; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .hero::before { display: none; }
+  .hero__art { display: none; }
 }
 
 @media (prefers-contrast: more) {

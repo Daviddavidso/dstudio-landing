@@ -20,6 +20,47 @@
     return window.matchMedia('(max-width: 1023px)').matches;
   };
 
+  /* ------------------------------------- прорисовка эскиза в шапке ---- */
+
+  /* Контуры интерьера «рисуются» при загрузке. Длину штриха берём у каждого
+     контура его собственную (getTotalLength), иначе короткие линии
+     дорисовывались бы раньше длинных и эффект рассыпался бы.
+
+     Порядок важен: пока скрипт не отработал, эскиз просто НАРИСОВАН. Прячем
+     контуры и сразу запускаем анимацию — так при выключенном JS, ошибке или
+     запрете на движение остаётся статичная картинка, а не пустой экран.
+     Общий блок @media (prefers-reduced-motion: reduce) в стилях обнуляет
+     длительность анимаций, но не вернул бы stroke-dashoffset — поэтому здесь
+     мы просто ничего не трогаем.
+
+     Вся отрисовка укладывается примерно в 3,2 секунды и не повторяется:
+     контрол «остановить» по 2.2.2 требуется только начиная с пяти секунд. */
+  (function drawHeroArt() {
+    var art = document.querySelector('.hero__art');
+    if (!art || reduced()) return;
+
+    var STEP = 40;    // сдвиг старта соседних контуров, мс
+    var DRAW = 900;   // сколько рисуется один контур, мс
+
+    var shapes = art.querySelectorAll(
+      'path[stroke], rect[stroke], line[stroke], polyline[stroke], polygon[stroke], ellipse[stroke], circle[stroke]');
+
+    Array.prototype.forEach.call(shapes, function (el, i) {
+      var len;
+      try {
+        len = el.getTotalLength();
+      } catch (e) {
+        return;         // фигура без геометрии — оставляем нарисованной
+      }
+      if (!len || !isFinite(len)) return;
+
+      el.style.setProperty('--len', len);
+      el.style.strokeDasharray = len;
+      el.style.strokeDashoffset = len;
+      el.style.animation = 'hero-draw ' + DRAW + 'ms ease-out ' + (i * STEP) + 'ms forwards';
+    });
+  })();
+
   /* ---------------------------------------------- живые области ------- */
 
   var regionTimers = new WeakMap();
