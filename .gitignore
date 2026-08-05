@@ -1,2 +1,5 @@
 leads.log
 .DS_Store
+
+# доступы к хостингу лежат в ~/.dstudio-ftp, в репозиторий не попадают
+.dstudio-ftp
