@@ -712,6 +712,13 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] {
 }
 .prose a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
 
+/* Возврат на витрину. На отдельной странице без остальной навигации это
+   единственный очевидный выход, поэтому он оформлен кнопкой, а не ссылкой
+   в тексте, и стоит и сверху, и снизу. */
+.back-row { margin-bottom: 28px; }
+.back-row--bottom { margin: 40px 0 0; }
+.back-link__arrow { flex: none; }
+
 /* ---------------------------------------------------------- футер --- */
 
 .footer { background: var(--bg-base); border-top: 1px solid var(--border-decorative); padding: 56px 0 40px; }
